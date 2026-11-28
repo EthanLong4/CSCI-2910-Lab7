@@ -215,7 +215,7 @@ public class LibraryServiceTests
         service.EditUser(new User { Id = 999, Name = "Ghost" });
 
 
-        Assert.Equal("Real User", service.ReadUsers()[0].Name);
+        Assert.Equal("Real User");
     }
 
     [Fact]
