@@ -18,12 +18,13 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+          dotnet-quality: 'preview'
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore BlazorProject.Tests/BlazorProject.Tests.csproj
 
       - name: Build
-        run: dotnet build --no-restore
+        run: dotnet build BlazorProject.Tests/BlazorProject.Tests.csproj --no-restore
 
       - name: Run tests
-        run: dotnet test --no-build --verbosity normal
+        run: dotnet test BlazorProject.Tests/BlazorProject.Tests.csproj --no-build --verbosity normal
